@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 2200);
 
   initNavigation();
+  initThemeToggle();
   initBmiCalculator();
   initPricingToggle();
   initScheduleTabs();
@@ -209,4 +210,33 @@ function showToast(msg) {
   setTimeout(() => {
     toast.classList.remove('show');
   }, 3500);
+}
+
+// Light / Dark Theme Mode Switcher
+function initThemeToggle() {
+  const themeBtn = document.getElementById('themeToggleBtn');
+  const themeIcon = document.getElementById('themeIcon');
+  const savedTheme = localStorage.getItem('adot_theme') || 'dark';
+
+  if (savedTheme === 'light') {
+    document.body.classList.add('light-mode');
+    if (themeIcon) themeIcon.className = 'fas fa-sun';
+  } else {
+    document.body.classList.remove('light-mode');
+    if (themeIcon) themeIcon.className = 'fas fa-moon';
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      
+      if (themeIcon) {
+        themeIcon.className = isLight ? 'fas fa-sun' : 'fas fa-moon';
+      }
+      
+      localStorage.setItem('adot_theme', isLight ? 'light' : 'dark');
+      showToast(isLight ? 'Light Mode Activated ☀️' : 'Dark Mode Activated 🌙');
+    });
+  }
 }

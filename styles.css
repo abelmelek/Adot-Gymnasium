@@ -289,16 +289,71 @@ button, input, select, textarea {
   padding-bottom: 80px;
   display: flex;
   align-items: center;
-  background-image: url('assets/hero_bg.jpg');
+  background-color: #060709;
+  background-image: url('hero_bg.jpg'), url('assets/hero_bg.jpg');
   background-size: cover;
   background-position: center top;
   overflow: hidden;
+  filter: contrast(1.08) saturate(1.12);
 }
 
 .hero-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(to right, rgba(6, 7, 9, 0.94) 0%, rgba(6, 7, 9, 0.65) 55%, rgba(6, 7, 9, 0.8) 100%);
+  background: linear-gradient(to right, rgba(6, 7, 9, 0.7) 0%, rgba(6, 7, 9, 0.4) 40%, transparent 75%) !important;
+  z-index: 1;
+}
+
+body.light-mode .hero-overlay {
+  background: linear-gradient(to right, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.32) 38%, transparent 75%) !important;
+}
+
+.hero-text-hard,
+body.light-mode .hero-text-hard {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.hero-text-smart,
+body.light-mode .hero-text-smart {
+  color: var(--primary-orange) !important;
+  -webkit-text-fill-color: var(--primary-orange) !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.trainer-box-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.6) 65%, transparent 100%);
+  color: #FFFFFF;
+  text-align: left;
+  z-index: 2;
+}
+
+.trainer-box-info h4,
+body.light-mode .trainer-box-info h4 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.trainer-box-info p,
+body.light-mode .trainer-box-info p {
+  color: rgba(255, 255, 255, 0.88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.88) !important;
+  font-size: 0.88rem;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to right, rgba(6, 7, 9, 0.75) 0%, rgba(6, 7, 9, 0.3) 55%, rgba(6, 7, 9, 0.45) 100%);
   z-index: 1;
 }
 
@@ -322,12 +377,28 @@ button, input, select, textarea {
   text-transform: uppercase;
 }
 
-.hero-bold-sub {
+.hero-text-hard,
+body.light-mode .hero-text-hard {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+}
+
+.hero-text-smart,
+body.light-mode .hero-text-smart {
+  color: var(--primary-orange) !important;
+  -webkit-text-fill-color: var(--primary-orange) !important;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 25px rgba(232, 122, 30, 0.5);
+}
+
+.hero-bold-sub,
+body.light-mode .hero-bold-sub {
   font-size: 1.15rem;
-  color: rgba(255, 255, 255, 0.75);
-  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.9) !important;
   max-width: 520px;
+  margin-bottom: 36px;
   line-height: 1.6;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 
 .hero-btn-row {
@@ -394,18 +465,19 @@ button, input, select, textarea {
 
 .program-card {
   position: relative;
-  height: 380px;
+  height: 480px;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--border-orange-glow);
   background: var(--bg-card);
   transition: var(--transition);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
 .program-card:hover {
   transform: translateY(-8px);
   border-color: var(--primary-orange);
-  box-shadow: 0 20px 40px rgba(232, 122, 30, 0.25);
+  box-shadow: 0 20px 40px rgba(232, 122, 30, 0.4);
 }
 
 .card-bg-img {
@@ -413,12 +485,13 @@ button, input, select, textarea {
   top: 0; left: 0; right: 0; bottom: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.55;
+  opacity: 0.95;
+  filter: contrast(1.08) saturate(1.15);
   transition: var(--transition);
 }
 
 .program-card:hover .card-bg-img {
-  opacity: 0.85;
+  opacity: 1;
   transform: scale(1.05);
 }
 
@@ -426,26 +499,59 @@ button, input, select, textarea {
   position: relative;
   z-index: 2;
   height: 100%;
-  padding: 32px 24px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: linear-gradient(to top, rgba(13, 16, 23, 0.95) 40%, transparent 100%);
+}
+
+.card-glass-content {
+  background: linear-gradient(to top, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.6) 65%, transparent 100%) !important;
+  border: none !important;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 28px 20px 20px 20px;
+  box-shadow: none !important;
   text-align: left;
 }
 
+body.light-mode .card-glass-content {
+  background: linear-gradient(to top, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.6) 65%, transparent 100%) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
 .prog-icon {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-sm);
-  background: rgba(232, 122, 30, 0.15);
+  background: rgba(232, 122, 30, 0.25);
   color: var(--primary-orange);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.25rem;
-  margin-bottom: 16px;
+  font-size: 1rem;
+  margin-bottom: 8px;
   border: 1px solid var(--border-orange-glow);
+}
+
+.card-glass-content h3,
+body.light-mode .card-glass-content h3 {
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  margin-bottom: 4px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9) !important;
+}
+
+.card-glass-content p,
+body.light-mode .card-glass-content p {
+  font-size: 0.8rem !important;
+  color: #E2E8F0 !important;
+  -webkit-text-fill-color: #E2E8F0 !important;
+  line-height: 1.35 !important;
+  margin-bottom: 10px !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
 }
 
 .card-glass-overlay h3 {
@@ -493,6 +599,8 @@ button, input, select, textarea {
 }
 
 .trainer-box {
+  position: relative;
+  height: 380px;
   background: rgba(6, 7, 9, 0.8);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -503,30 +611,50 @@ button, input, select, textarea {
 
 .trainer-box img {
   width: 100%;
-  height: 220px;
+  height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .trainer-box-info {
-  padding: 16px;
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 24px 20px 20px 20px;
+  background: linear-gradient(to top, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.6) 65%, transparent 100%) !important;
+  color: #FFFFFF !important;
+  text-align: left;
+  z-index: 10 !important;
 }
 
-.trainer-box-info h4 {
-  font-weight: 800;
-  font-size: 1rem;
+.trainer-box-info h4,
+body.light-mode .trainer-box-info h4 {
+  font-weight: 900 !important;
+  font-size: 1.25rem !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  margin-bottom: 4px !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 1) !important;
 }
 
-.trainer-box-info p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: 8px;
+.trainer-box-info p,
+body.light-mode .trainer-box-info p {
+  font-size: 0.88rem !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.9) !important;
+  margin-bottom: 10px !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 1) !important;
 }
 
 .trainer-socials {
   display: flex;
-  gap: 8px;
-  color: var(--primary-orange);
-  font-size: 0.85rem;
+  gap: 12px;
+  color: var(--primary-orange) !important;
+  font-size: 1rem;
+}
+
+.trainer-socials i,
+body.light-mode .trainer-socials i {
+  color: var(--primary-orange) !important;
 }
 
 /* CALCULATOR, PRICING, SCHEDULE, CONTACT & FOOTER */
@@ -1019,6 +1147,9 @@ button, input, select, textarea {
     clip-path: circle(0% at 100% 0%);
     transition: clip-path 0.4s ease-in-out;
   }
+  body.light-mode .nav-menu {
+    background: rgba(255, 255, 255, 0.98);
+  }
   .nav-menu.active {
     clip-path: circle(140% at 100% 0%);
   }
@@ -1046,4 +1177,131 @@ button, input, select, textarea {
     gap: 12px;
     text-align: center;
   }
+}
+
+/* -------------------------------------------------------------
+   LIGHT MODE / WHITE THEME OVERRIDES
+   ------------------------------------------------------------- */
+body.light-mode {
+  --bg-dark: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F1F5F9;
+  --border-glass: rgba(0, 0, 0, 0.08);
+  --border-orange-glow: rgba(232, 122, 30, 0.3);
+  --text-main: #0F172A;
+  --text-muted: #475569;
+}
+
+body.light-mode .navbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .hero-overlay {
+  background: linear-gradient(to right, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.32) 38%, transparent 75%) !important;
+}
+
+body.light-mode .hero-bold-title {
+  color: #0F172A;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+}
+
+body.light-mode .hero-bold-sub {
+  color: #1E293B;
+  font-weight: 700;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+}
+
+body.light-mode .btn-outline {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(232, 122, 30, 0.4);
+}
+body.light-mode .btn-outline:hover {
+  background: rgba(232, 122, 30, 0.1);
+  color: var(--primary-orange);
+}
+
+body.light-mode .btn-icon-only {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+body.light-mode .btn-icon-only:hover {
+  background: var(--primary-orange);
+  color: #FFFFFF;
+}
+
+body.light-mode .price-card, 
+body.light-mode .program-card,
+body.light-mode .calc-wrapper,
+body.light-mode .calc-result-box,
+body.light-mode .trainer-box,
+body.light-mode .info-item,
+body.light-mode .map-card,
+body.light-mode .schedule-table-wrap,
+body.light-mode .trainers-banner {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* RECOMMENDED PRICING CARD TEXT CLARITY IN LIGHT MODE */
+body.light-mode .price-card.popular {
+  background: #0D1017 !important;
+  border-color: var(--primary-orange) !important;
+}
+
+body.light-mode .price-card.popular .price-header h3,
+body.light-mode .price-card.popular h3 {
+  color: #FFFFFF !important;
+}
+
+body.light-mode .price-card.popular .price-header p,
+body.light-mode .price-card.popular p {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+body.light-mode .price-card.popular .price-features li {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+body.light-mode .price-card.popular .price-features li i {
+  color: var(--primary-orange) !important;
+}
+
+body.light-mode .trainers-section {
+  background: #F1F5F9;
+}
+
+body.light-mode .trainers-banner {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+
+body.light-mode .form-control {
+  background: #F8FAFC;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #0F172A;
+}
+
+body.light-mode .schedule-table th {
+  background: rgba(232, 122, 30, 0.12);
+  color: var(--primary-orange);
+}
+
+body.light-mode .schedule-table td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  color: #1E293B;
+}
+
+body.light-mode .footer {
+  background: #E2E8F0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .footer-bottom {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .preloader-overlay {
+  background: #FFFFFF;
+  color: #0F172A;
 }
