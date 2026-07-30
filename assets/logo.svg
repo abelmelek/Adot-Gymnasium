@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="adotOrangeGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="45%" stop-color="#E87A1E" />
+      <stop offset="100%" stop-color="#C2410C" />
+    </linearGradient>
+  </defs>
+
+  <!-- EMBLEM ICON GRAPHIC -->
+  <g transform="translate(125, 10) scale(1.0)">
+    <!-- Outer Swirl Ring Stroke -->
+    <path d="M 215 50 C 275 80, 290 155, 260 215 C 230 275, 150 295, 90 265 C 30 235, 10 160, 35 95 C 50 60, 80 30, 120 18 C 95 38, 80 70, 80 108 C 80 168, 128 215, 188 215 C 228 215, 255 190, 255 148 C 255 98, 205 58, 145 52 C 170 46, 195 46, 215 50 Z" 
+          fill="url(#adotOrangeGradMain)" />
+
+    <!-- Inner Figure - Head -->
+    <ellipse cx="178" cy="48" rx="20" ry="12" fill="url(#adotOrangeGradMain)" transform="rotate(-20 178 48)" />
+
+    <!-- Inner Figure - Upper Torso / Arm Swoosh -->
+    <path d="M 108 102 C 138 118, 188 122, 218 102 C 230 92, 225 122, 205 138 C 175 158, 125 148, 105 122 C 98 110, 98 104, 108 102 Z" 
+          fill="url(#adotOrangeGradMain)" />
+
+    <!-- Inner Figure - Lower Body / Thigh Curve -->
+    <path d="M 132 175 C 178 160, 228 175, 242 215 C 252 245, 198 270, 142 270 C 102 270, 62 260, 32 250 C 68 258, 112 260, 152 250 C 192 240, 212 215, 202 195 C 187 175, 147 175, 132 175 Z" 
+          fill="url(#adotOrangeGradMain)" />
+  </g>
+
+  <!-- TYPOGRAPHY - "Adot Gymnasium" -->
+  <text x="250" y="295" 
+        text-anchor="middle" 
+        font-family="'Outfit', 'Comfortaa', 'Quicksand', system-ui, -apple-system, sans-serif" 
+        font-weight="900" 
+        font-size="44" 
+        fill="#111827" 
+        letter-spacing="-1">
+    Adot Gymnasium
+  </text>
+
+  <!-- TAGLINE - "FITNESS CLUB FOR ALL" -->
+  <text x="250" y="340" 
+        text-anchor="middle" 
+        font-family="'Outfit', system-ui, -apple-system, sans-serif" 
+        font-weight="800" 
+        font-size="20" 
+        fill="#E87A1E" 
+        letter-spacing="6">
+    FITNESS CLUB FOR ALL
+  </text>
+</svg>
